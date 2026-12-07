@@ -1,6 +1,6 @@
 # Accessibility
 
-Last updated: 2026-11-17
+Last updated: 2026-12-08
 
 ## Priorities and Goals
 
@@ -15,7 +15,6 @@ For the UI, we target WCAG 2.2 Level AA, and we treat it as a minimum, not a cei
 
 - Browser: Google Chrome (desktop)
 - Operating systems: tested on Windows and macOS
-- Screen readers: we have not yet tested any screen readers, including NVDA on Windows and VoiceOver on macOS (see [Known Limitations](#known-limitations))
 
 ## Known Limitations
 
@@ -86,7 +85,7 @@ Suggestions about this statement or our approach to accessibility are also welco
 
 # アクセシビリティ
 
-最終更新：2026-11-17
+最終更新：2026-12-08
 
 ## 優先事項と目標
 
@@ -101,7 +100,6 @@ UIは WCAG 2.2 のレベル AA を目標とし、これを上限ではなく下�
 
 - ブラウザ：Google Chrome（デスクトップ版）
 - OS：Windows、macOS で動作を確認済み
-- スクリーンリーダー：Windows の NVDA、macOS の VoiceOver を含め、どのスクリーンリーダーでもまだ試していません（[既知の制限](#既知の制限)を参照）
 
 ## 既知の制限
 
