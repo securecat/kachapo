@@ -116,17 +116,17 @@ const ONOMA = {
   ko: {
     click: [
       { text: '딸깍!', color: '#7C3AED' },
-      { text: '탁!',   color: '#D97706' },
-      { text: '톡!',   color: '#059669' },
-      { text: '콕!',   color: '#DC2626' },
+      { text: '달칵!', color: '#D97706' },
+      { text: '똑딱!', color: '#059669' },
+      { text: '콕콕!', color: '#DC2626' },
       { text: '찰칵!', color: '#2563EB' },
-      { text: '뿅!',   color: '#DB2777' },
+      { text: '뿅뿅!', color: '#DB2777' },
     ],
     wheel: [
       { text: '데굴데굴', color: '#7C3AED' },
       { text: '빙글빙글', color: '#2563EB' },
       { text: '또르르',   color: '#059669' },
-      { text: '슝~',      color: '#0891B2' },
+      { text: '슈웅~',    color: '#0891B2' },
       { text: '휘리릭',   color: '#DC2626' },
       { text: '스르륵',   color: '#DB2777' },
     ],
