@@ -39,7 +39,7 @@ https://chromewebstore.google.com/detail/kachapo/pnihiolhgllmpalikhngjidaagmkkpp
 ### [1.8.0] - 2026-12-21
 
 #### Added
-- Korean onomatopoeia: choose "Korean" as the language in the popup. It is the default when Chrome's display language is Korean (the popup and options UI stay in English or Japanese)
+- Korean onomatopoeia: choose "Korean" as the language in the popup. It is the default when Chrome's display language is Korean
 - Korean onomatopoeia are shown in a Hangul font
 
 #### Changed
@@ -94,7 +94,7 @@ https://chromewebstore.google.com/detail/kachapo/pnihiolhgllmpalikhngjidaagmkkpp
 ### [1.8.0] - 2026-12-21
 
 #### 追加
-- 韓国語の擬音語：ポップアップで言語に「韓国語」を選べるように。Chrome の表示言語が韓国語なら、既定も韓国語に（ポップアップとオプションページの表示は英語か日本語のまま）
+- 韓国語の擬音語：ポップアップで言語に「韓国語」を選べるように。Chrome の表示言語が韓国語なら、既定も韓国語に
 - 韓国語の擬音語は、ハングルの書体で表示するように
 
 #### 変更
