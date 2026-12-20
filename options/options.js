@@ -1,6 +1,11 @@
 const STORAGE_KEY    = 'kp-excluded-urls';
 const UI_LANG_KEY    = 'kp-ui-lang';
-const DEFAULT_UI_LANG = chrome.i18n.getUILanguage().startsWith('ja') ? 'ja' : 'en';
+const DEFAULT_UI_LANG = (() => {
+  const ui = chrome.i18n.getUILanguage();
+  if (ui.startsWith('ja')) return 'ja';
+  if (ui.startsWith('ko')) return 'ko';
+  return 'en';
+})();
 
 const OPTIONS_DEFAULT_URLS = [
   { value: 'https://payment.dmm.com/receipt/issue/', isRegex: false },
@@ -21,6 +26,7 @@ const I18N = {
     ui_lang_title:   'UI Language',
     ui_lang_en:      'English',
     ui_lang_ja:      'Japanese',
+    ui_lang_ko:      'Korean',
     excluded_title:  'Excluded URLs',
     excluded_desc:   'kachapo will not activate on matching pages, regardless of other settings. Add a URL prefix for simple matching, or check "Regex" to use a regular expression. Reload the tab after making changes.',
     url_list_label:  'Excluded URL list',
@@ -45,6 +51,7 @@ const I18N = {
     ui_lang_title:   'UI言語',
     ui_lang_en:      '英語',
     ui_lang_ja:      '日本語',
+    ui_lang_ko:      '韓国語',
     excluded_title:  '除外URL',
     excluded_desc:   '登録したURLに一致するページでは、他の設定に関わらずカチャポは動作しません。URLプレフィックスで前方一致、または「正規表現」にチェックを入れて正規表現で指定できます。変更後はタブを再読み込みしてください。',
     url_list_label:  '除外URLリスト',
@@ -62,18 +69,44 @@ const I18N = {
     err_bad_url:     '有効なURLを入力してください。',
     err_duplicate:   'このエントリはすでにリストに追加されています。',
   },
+  ko: {
+    page_title:      '카차포 — 옵션',
+    logo:            '카<span>차</span>포',
+    subtitle:        '옵션',
+    ui_lang_title:   'UI 언어',
+    ui_lang_en:      '영어',
+    ui_lang_ja:      '일본어',
+    ui_lang_ko:      '한국어',
+    excluded_title:  '제외 URL',
+    excluded_desc:   '등록한 URL과 일치하는 페이지에서는 다른 설정과 관계없이 카차포가 작동하지 않습니다. URL 접두사로 앞부분이 일치하는 페이지를 지정하거나, "정규 표현식"에 체크하여 정규 표현식으로 지정할 수 있습니다. 변경한 후에는 탭을 새로고침하세요.',
+    url_list_label:  '제외 URL 목록',
+    empty_state:     '제외 URL이 없습니다.',
+    url_input_label: '제외할 URL 접두사 또는 정규 표현식',
+    regex_label:     '정규 표현식',
+    regex_badge:     '정규 표현식',
+    add_btn:        '추가',
+    remove_btn:      '삭제',
+    remove_aria:     (v) => `${v} 삭제`,
+    footer:          '버그를 발견하셨나요? <a href="https://github.com/securecat/kachapo/issues" target="_blank">GitHub Issues</a>에 알려 주세요.',
+    err_empty_regex: '정규 표현식을 입력하세요.',
+    err_bad_regex:   '올바르지 않은 정규 표현식입니다.',
+    err_url_prefix:  'URL은 https:// 또는 http://로 시작해야 합니다.',
+    err_bad_url:     '올바른 URL을 입력하세요.',
+    err_duplicate:   '이미 목록에 있는 항목입니다.',
+  },
 };
 
 // ─ UI言語の適用 ───────────────────────────────
 function applyUiLang(lang) {
   const t = I18N[lang] || I18N.en;
-  document.documentElement.lang = lang === 'ja' ? 'ja' : 'en';
+  document.documentElement.lang = I18N[lang] ? lang : 'en';
   document.title                                              = t.page_title;
   document.getElementById('logo').innerHTML                  = t.logo;
   document.getElementById('subtitle').textContent            = t.subtitle;
   document.getElementById('opt-ui-lang-title').textContent   = t.ui_lang_title;
   document.getElementById('label-ui-lang-en').textContent    = t.ui_lang_en;
   document.getElementById('label-ui-lang-ja').textContent    = t.ui_lang_ja;
+  document.getElementById('label-ui-lang-ko').textContent    = t.ui_lang_ko;
   document.getElementById('opt-excluded-title').textContent  = t.excluded_title;
   document.getElementById('opt-excluded-desc').textContent   = t.excluded_desc;
   document.getElementById('url-list').setAttribute('aria-label', t.url_list_label);

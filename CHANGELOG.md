@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Korean onomatopoeia: choose "Korean" as the language in the popup. It is the default when Chrome's display language is Korean
 - Korean onomatopoeia are shown in a Hangul font
+- Korean UI: choose "Korean" as the UI Language in Options to show the popup and options page in Korean. It is the default when Chrome's display language is Korean
+- Korean extension name (카차포) and description
 
 ### Changed
 - Requests the `scripting` permission and access to all sites, to load kachapo into tabs that are already open (see Fixed). The permission warning is the same as before
@@ -217,6 +219,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 追加
 - 韓国語の擬音語：ポップアップで言語に「韓国語」を選べるように。Chrome の表示言語が韓国語なら、既定も韓国語に
 - 韓国語の擬音語は、ハングルの書体で表示するように
+- 韓国語の UI：オプションページの「UI言語」で「韓国語」を選ぶと、ポップアップとオプションページを韓国語で表示するように。Chrome の表示言語が韓国語なら、既定も韓国語に
+- 拡張機能の名前（카차포）と説明の韓国語版
 
 ### 変更
 - すでに開いているタブにもカチャポを読み込むため（「修正」を参照）、`scripting` 権限とすべてのサイトへのアクセスを要求するように。権限の警告文は以前と同じ

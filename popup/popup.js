@@ -14,7 +14,12 @@ const current = { lang: DEFAULT_LANG, color: 'light', 'all-trig': 'on' };
 
 // ─ UI 言語 ───────────────────────────────────
 const UI_LANG_KEY    = 'kp-ui-lang';
-const DEFAULT_UI_LANG = chrome.i18n.getUILanguage().startsWith('ja') ? 'ja' : 'en';
+const DEFAULT_UI_LANG = (() => {
+  const ui = chrome.i18n.getUILanguage();
+  if (ui.startsWith('ja')) return 'ja';
+  if (ui.startsWith('ko')) return 'ko';
+  return 'en';
+})();
 
 const I18N = {
   en: {
@@ -53,11 +58,29 @@ const I18N = {
     trig_wheel:     'ホイール',
     trig_typing:    'タイプ',
   },
+  ko: {
+    logo:           '카<span>차</span>포',
+    options_link:   '옵션',
+    lang_legend:    '의성어',
+    lang_en:        '영어',
+    lang_ja:        '일본어',
+    lang_ko:        '한국어',
+    color_legend:   '테두리',
+    color_light:    '검은색',
+    color_dark:     '흰색',
+    trig_legend:    '트리거',
+    trig_on:        '사용',
+    trig_off:       '사용 안 함',
+    trig_click:     '클릭',
+    trig_drag:      '드래그',
+    trig_wheel:     '휠',
+    trig_typing:    '타이핑',
+  },
 };
 
 function applyUiLang(lang) {
   const t = I18N[lang] || I18N.en;
-  document.documentElement.lang                            = lang === 'ja' ? 'ja' : 'en';
+  document.documentElement.lang                            = I18N[lang] ? lang : 'en';
   document.getElementById('logo').innerHTML                = t.logo;
   document.getElementById('options-link').textContent      = t.options_link;
   document.getElementById('legend-lang').textContent       = t.lang_legend;
