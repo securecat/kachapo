@@ -1,5 +1,10 @@
 const RADIO_KEYS     = ['lang', 'color', 'all-trig'];
-const DEFAULT_LANG   = chrome.i18n.getUILanguage().startsWith('ja') ? 'ja' : 'en';
+const DEFAULT_LANG   = (() => {
+  const ui = chrome.i18n.getUILanguage();
+  if (ui.startsWith('ja')) return 'ja';
+  if (ui.startsWith('ko')) return 'ko';
+  return 'en';
+})();
 const RADIO_DEFAULTS = { lang: DEFAULT_LANG, color: 'light', 'all-trig': 'on' };
 
 const TRIG_KEYS     = ['click', 'drag', 'wheel', 'typing'];
@@ -18,6 +23,7 @@ const I18N = {
     lang_legend:    'Language',
     lang_en:        'English',
     lang_ja:        'Japanese',
+    lang_ko:        'Korean',
     color_legend:   'Text stroke',
     color_light:    'Black',
     color_dark:     'White',
@@ -35,6 +41,7 @@ const I18N = {
     lang_legend:    '擬音語',
     lang_en:        '英語',
     lang_ja:        '日本語',
+    lang_ko:        '韓国語',
     color_legend:   '縁取り',
     color_light:    '黒',
     color_dark:     '白',
@@ -56,6 +63,7 @@ function applyUiLang(lang) {
   document.getElementById('legend-lang').textContent       = t.lang_legend;
   document.getElementById('label-lang-en').textContent     = t.lang_en;
   document.getElementById('label-lang-ja').textContent     = t.lang_ja;
+  document.getElementById('label-lang-ko').textContent     = t.lang_ko;
   document.getElementById('legend-color').textContent      = t.color_legend;
   document.getElementById('label-color-light').textContent = t.color_light;
   document.getElementById('label-color-dark').textContent  = t.color_dark;
@@ -103,6 +111,24 @@ const ONOMA = {
       { text: 'すーっ',   color: '#0891B2' },
       { text: 'くるっ',   color: '#DC2626' },
       { text: 'ぬるぬる', color: '#DB2777' },
+    ],
+  },
+  ko: {
+    click: [
+      { text: '딸깍!', color: '#7C3AED' },
+      { text: '탁!',   color: '#D97706' },
+      { text: '톡!',   color: '#059669' },
+      { text: '콕!',   color: '#DC2626' },
+      { text: '찰칵!', color: '#2563EB' },
+      { text: '뿅!',   color: '#DB2777' },
+    ],
+    wheel: [
+      { text: '데굴데굴', color: '#7C3AED' },
+      { text: '빙글빙글', color: '#2563EB' },
+      { text: '또르르',   color: '#059669' },
+      { text: '슝~',      color: '#0891B2' },
+      { text: '휘리릭',   color: '#DC2626' },
+      { text: '스르륵',   color: '#DB2777' },
     ],
   },
 };
