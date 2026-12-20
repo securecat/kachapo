@@ -101,11 +101,11 @@ const ONOMA = {
   ko: {
     click: [
       { text: "딸깍!",   color: "#7C3AED" },
-      { text: "달칵!",   color: "#D97706" },
-      { text: "똑딱!",   color: "#059669" },
+      { text: "톡!",     color: "#D97706" },
+      { text: "딸까닥!", color: "#059669" },
       { text: "콕콕!",   color: "#DC2626" },
       { text: "찰칵!",   color: "#2563EB" },
-      { text: "뿅뿅!",   color: "#DB2777" },
+      { text: "달카닥!", color: "#DB2777" },
     ],
     drag: [
       { text: "스르륵",  color: "#7C3AED" },
@@ -114,7 +114,7 @@ const ONOMA = {
       { text: "주르륵",  color: "#DC2626" },
       { text: "휘익",    color: "#D97706" },
       { text: "사악",    color: "#0891B2" },
-      { text: "쓰윽",    color: "#DB2777" },
+      { text: "쓱~",     color: "#DB2777" },
       { text: "슈우욱",  color: "#7C3AED" },
     ],
     wheel: {
@@ -123,14 +123,14 @@ const ONOMA = {
         { text: "빙글빙글", color: "#2563EB" },
         { text: "또르르",   color: "#D97706" },
         { text: "휘리릭",   color: "#059669" },
-        { text: "뱅글뱅글", color: "#DC2626" },
+        { text: "빙글~",    color: "#DC2626" },
         { text: "주르륵",   color: "#0891B2" },
       ],
       up: [
         { text: "슈웅~",   color: "#DB2777" },
         { text: "스르륵",  color: "#0891B2" },
         { text: "휘익~",   color: "#059669" },
-        { text: "쓰윽",    color: "#2563EB" },
+        { text: "슝!",     color: "#2563EB" },
         { text: "휘리릭",  color: "#7C3AED" },
       ],
     },
