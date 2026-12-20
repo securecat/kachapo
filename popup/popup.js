@@ -133,6 +133,13 @@ const ONOMA = {
   },
 };
 
+// 擬音語の書体（言語ごとに、その文字が入っている書体を指定する）
+const ONOMA_FONT = {
+  en: "'Hiragino Kaku Gothic Pro', 'Meiryo', 'Noto Sans JP', sans-serif",
+  ja: "'Hiragino Kaku Gothic Pro', 'Meiryo', 'Noto Sans JP', sans-serif",
+  ko: "'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif",
+};
+
 // ─ ストレージから読み込み ─────────────────────
 const allKeys = [
   UI_LANG_KEY,
@@ -202,7 +209,7 @@ function spawnOnoma(lang, targetEl, list, coords) {
     left: ${x}px;
     top: ${y - 10}px;
     color: ${p.color};
-    font-family: 'Hiragino Kaku Gothic Pro', 'Meiryo', 'Noto Sans JP', sans-serif;
+    font-family: ${ONOMA_FONT[lang] || ONOMA_FONT.en};
     font-size: 26px;
     font-weight: 700;
     -webkit-text-stroke: 1px ${stroke};
@@ -215,6 +222,7 @@ function spawnOnoma(lang, targetEl, list, coords) {
     animation: ${anim} 1.1s ease-out forwards;
     z-index: 100;
   `;
+  el.lang = ONOMA[lang] ? lang : 'en';
   el.textContent = p.text;
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 1150);
