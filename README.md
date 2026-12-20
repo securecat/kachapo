@@ -11,7 +11,7 @@ Your clicks, drag-selections, and keystrokes in input fields are all accompanied
 - Onomatopoeia appears on click
 - Onomatopoeia appears on drag-select (text selection)
 - Onomatopoeia appears on keystroke in input fields
-- Configure language (English / Japanese) and text stroke color (Black / White) from the popup
+- Configure language (English / Japanese / Korean) and text stroke color (Black / White) from the popup
 - Toggle all triggers on or off at once from the popup — handy for going quiet before a serious screen-sharing session
 - Register excluded URLs to completely suppress kachapo on specific pages, regardless of other settings
 
@@ -36,18 +36,18 @@ https://chromewebstore.google.com/detail/kachapo/pnihiolhgllmpalikhngjidaagmkkpp
 
 ## Changelog
 
-### [1.7.0] - 2026-11-16
+### [1.8.0] - 2026-12-21
 
 #### Added
-- Pressing a button or link with the keyboard (Enter, or also Space for buttons) now shows a click onomatopoeia
-- Onomatopoeia respect the system setting to reduce motion
+- Korean onomatopoeia: choose "Korean" as the language in the popup. It is the default when Chrome's display language is Korean (the popup and options UI stay in English or Japanese)
+- Korean onomatopoeia are shown in a Hangul font
 
 #### Changed
-- Popup and Options: labels and buttons are now also underlined on hover
-- Options: the "regex" badge is shown as "正規表現" in the Japanese UI
+- Requests the `scripting` permission and access to all sites, to load kachapo into tabs that are already open (see Fixed). The permission warning is the same as before
 
 #### Fixed
-- Accessibility improvements: on-page onomatopoeia hidden from screen readers, contrast ratios, font-family and font size, and when the excluded URL error message clears
+- After kachapo is installed or updated, it now works right away in tabs that were already open: settings changes reach them without reloading the tab. Previously, those tabs kept running the old version with its old settings
+- Onomatopoeia from the old version left running in those tabs are no longer shown
 
 See [CHANGELOG.md](CHANGELOG.md) for full history.
 
@@ -66,7 +66,7 @@ See [CHANGELOG.md](CHANGELOG.md) for full history.
 - クリックで擬音語が出る
 - テキスト選択（ドラッグ）で擬音語が出る
 - 入力欄でのキータイプで擬音語が出る
-- ポップアップから言語（英語・日本語）と縁取り色（黒・白）を設定できる
+- ポップアップから言語（英語・日本語・韓国語）と縁取り色（黒・白）を設定できる
 - ポップアップから全トリガーを一括で有効 / 無効にできる — 大事な画面共有の前にさっと切れる
 - 除外URLを登録しておくと、そのページでは設定に関わらず擬音語を完全に抑制できる
 
@@ -91,17 +91,17 @@ https://chromewebstore.google.com/detail/kachapo/pnihiolhgllmpalikhngjidaagmkkpp
 
 ## 更新履歴
 
-### [1.7.0] - 2026-11-16
+### [1.8.0] - 2026-12-21
 
 #### 追加
-- ボタンやリンクをキーボードで押したとき（Enter、ボタンでは Space も）にも、クリックの擬音語が出るように
-- OSの「動きを減らす」設定に対応
+- 韓国語の擬音語：ポップアップで言語に「韓国語」を選べるように。Chrome の表示言語が韓国語なら、既定も韓国語に（ポップアップとオプションページの表示は英語か日本語のまま）
+- 韓国語の擬音語は、ハングルの書体で表示するように
 
 #### 変更
-- ポップアップとオプションページで、ホバー時にラベルやボタンの文字に下線も付けるように
-- オプションページの「regex」バッジを、日本語UIでは「正規表現」と表示するように
+- すでに開いているタブにもカチャポを読み込むため（「修正」を参照）、`scripting` 権限とすべてのサイトへのアクセスを要求するように。権限の警告文は以前と同じ
 
 #### 修正
-- アクセシビリティ改善：ページ上の擬音語をスクリーンリーダーから隠す、コントラスト比、フォントと文字サイズ、除外URLのエラーメッセージが消えるタイミング
+- カチャポのインストール・更新のあと、すでに開いていたタブでもすぐ動くように。設定の変更も、タブを再読み込みせずに反映される。以前は、そうしたタブで古いバージョンが古い設定のまま動き続けていた
+- そうしたタブに残った古いバージョンの擬音語を表示しないように
 
 全履歴は [CHANGELOG.md](CHANGELOG.md) を参照。

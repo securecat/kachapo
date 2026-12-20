@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] - 2026-12-21
+
+### Added
+- Korean onomatopoeia: choose "Korean" as the language in the popup. It is the default when Chrome's display language is Korean (the popup and options UI stay in English or Japanese)
+- Korean onomatopoeia are shown in a Hangul font
+
+### Changed
+- Requests the `scripting` permission and access to all sites, to load kachapo into tabs that are already open (see Fixed). The permission warning is the same as before
+
+### Fixed
+- After kachapo is installed or updated, it now works right away in tabs that were already open: settings changes reach them without reloading the tab. Previously, those tabs kept running the old version with its old settings
+- Onomatopoeia from the old version left running in those tabs are no longer shown
+
 ## [1.7.0] - 2026-11-16
 
 ### Added
@@ -198,6 +211,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に準拠し、
 バージョン管理は [Semantic Versioning](https://semver.org/lang/ja/) に従います。
+
+## [1.8.0] - 2026-12-21
+
+### 追加
+- 韓国語の擬音語：ポップアップで言語に「韓国語」を選べるように。Chrome の表示言語が韓国語なら、既定も韓国語に（ポップアップとオプションページの表示は英語か日本語のまま）
+- 韓国語の擬音語は、ハングルの書体で表示するように
+
+### 変更
+- すでに開いているタブにもカチャポを読み込むため（「修正」を参照）、`scripting` 権限とすべてのサイトへのアクセスを要求するように。権限の警告文は以前と同じ
+
+### 修正
+- カチャポのインストール・更新のあと、すでに開いていたタブでもすぐ動くように。設定の変更も、タブを再読み込みせずに反映される。以前は、そうしたタブで古いバージョンが古い設定のまま動き続けていた
+- そうしたタブに残った古いバージョンの擬音語を表示しないように
 
 ## [1.7.0] - 2026-11-16
 
